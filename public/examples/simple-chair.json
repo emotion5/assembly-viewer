@@ -1,0 +1,103 @@
+{
+  "product": {
+    "id": "modern-chair",
+    "name": "모던 의자",
+    "description": "세련된 디자인의 등받이가 있는 모던 의자"
+  },
+  "parts": [
+    {
+      "id": "leg-1",
+      "name": "다리 1 (왼쪽 앞)",
+      "type": "box",
+      "dimensions": { "width": 40, "height": 420, "depth": 40 },
+      "position": { "x": 20, "y": 0, "z": 20 },
+      "color": "#2C2C2C"
+    },
+    {
+      "id": "leg-2",
+      "name": "다리 2 (오른쪽 앞)",
+      "type": "box",
+      "dimensions": { "width": 40, "height": 420, "depth": 40 },
+      "position": { "x": 340, "y": 0, "z": 20 },
+      "color": "#2C2C2C"
+    },
+    {
+      "id": "leg-3",
+      "name": "다리 3 (왼쪽 뒤)",
+      "type": "box",
+      "dimensions": { "width": 40, "height": 420, "depth": 40 },
+      "position": { "x": 20, "y": 0, "z": 340 },
+      "color": "#2C2C2C"
+    },
+    {
+      "id": "leg-4",
+      "name": "다리 4 (오른쪽 뒤)",
+      "type": "box",
+      "dimensions": { "width": 40, "height": 420, "depth": 40 },
+      "position": { "x": 340, "y": 0, "z": 340 },
+      "color": "#2C2C2C"
+    },
+    {
+      "id": "seat",
+      "name": "좌판",
+      "type": "box",
+      "dimensions": { "width": 400, "height": 50, "depth": 400 },
+      "position": { "x": 0, "y": 420, "z": 0 },
+      "color": "#C89F6F"
+    },
+    {
+      "id": "backrest-support-left",
+      "name": "등받이 지지대 (왼쪽)",
+      "type": "box",
+      "dimensions": { "width": 40, "height": 300, "depth": 40 },
+      "position": { "x": 20, "y": 470, "z": 340 },
+      "color": "#2C2C2C"
+    },
+    {
+      "id": "backrest-support-right",
+      "name": "등받이 지지대 (오른쪽)",
+      "type": "box",
+      "dimensions": { "width": 40, "height": 300, "depth": 40 },
+      "position": { "x": 340, "y": 470, "z": 340 },
+      "color": "#2C2C2C"
+    },
+    {
+      "id": "backrest",
+      "name": "등받이",
+      "type": "box",
+      "dimensions": { "width": 400, "height": 200, "depth": 40 },
+      "position": { "x": 0, "y": 620, "z": 300 },
+      "color": "#C89F6F"
+    }
+  ],
+  "assembly": [
+    {
+      "stepNumber": 1,
+      "partIds": ["leg-1", "leg-2", "leg-3", "leg-4"],
+      "direction": { "x": 0, "y": -1, "z": 0 },
+      "distance": 250,
+      "description": "4개의 다리를 바닥에 배치합니다"
+    },
+    {
+      "stepNumber": 2,
+      "partIds": ["seat"],
+      "direction": { "x": 0, "y": 1, "z": 0 },
+      "distance": 300,
+      "description": "좌판을 다리 위에 올립니다"
+    },
+    {
+      "stepNumber": 3,
+      "partIds": ["backrest-support-left", "backrest-support-right"],
+      "direction": { "x": 0, "y": 1, "z": 0 },
+      "distance": 250,
+      "description": "등받이 지지대를 좌판 뒤쪽에 설치합니다"
+    },
+    {
+      "stepNumber": 4,
+      "partIds": ["backrest"],
+      "direction": { "x": 0, "y": 0, "z": -1 },
+      "distance": 300,
+      "description": "등받이를 지지대에 결합합니다"
+    }
+  ]
+}
