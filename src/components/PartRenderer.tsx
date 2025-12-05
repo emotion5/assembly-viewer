@@ -12,36 +12,51 @@ interface PartRendererProps {
 export const PartRenderer = ({ part, position }: PartRendererProps) => {
   const { dimensions, color } = part;
 
+  // dimensions가 없으면 렌더링하지 않음
+  if (!dimensions) {
+    console.warn(`Part ${part.id} has no dimensions`);
+    return null;
+  }
+
   switch (part.type) {
-    case 'box':
+    case 'box': {
+      const width = dimensions.width ?? 100;
+      const height = dimensions.height ?? 100;
+      const depth = dimensions.depth ?? 100;
       return (
-        <mesh position={[position.x + dimensions.width / 2, position.y + dimensions.height / 2, position.z + dimensions.depth / 2]}>
-          <boxGeometry args={[dimensions.width, dimensions.height, dimensions.depth]} />
+        <mesh position={[position.x + width / 2, position.y + height / 2, position.z + depth / 2]}>
+          <boxGeometry args={[width, height, depth]} />
           <meshStandardMaterial color={color || '#888888'} />
           <Edges color="#000000" />
         </mesh>
       );
+    }
 
-    case 'cylinder':
+    case 'cylinder': {
+      const radius = dimensions.radius ?? (dimensions.width ? dimensions.width / 2 : 50);
+      const height = dimensions.height ?? 100;
       return (
         <mesh
-          position={[position.x, position.y + dimensions.height / 2, position.z]}
+          position={[position.x, position.y + height / 2, position.z]}
           rotation={[Math.PI / 2, 0, 0]}
         >
-          <cylinderGeometry args={[dimensions.width / 2, dimensions.width / 2, dimensions.height, 32]} />
+          <cylinderGeometry args={[radius, radius, height, 32]} />
           <meshStandardMaterial color={color || '#888888'} />
           <Edges color="#000000" />
         </mesh>
       );
+    }
 
-    case 'sphere':
+    case 'sphere': {
+      const radius = dimensions.radius ?? (dimensions.width ? dimensions.width / 2 : 50);
       return (
         <mesh position={[position.x, position.y, position.z]}>
-          <sphereGeometry args={[dimensions.width / 2, 32, 32]} />
+          <sphereGeometry args={[radius, 32, 32]} />
           <meshStandardMaterial color={color || '#888888'} />
           <Edges color="#000000" />
         </mesh>
       );
+    }
 
     default:
       return null;

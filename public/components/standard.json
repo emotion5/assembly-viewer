@@ -1,0 +1,54 @@
+{
+  "version": "1.0.0",
+  "components": {
+    "legs": {
+      "standard-40": {
+        "type": "box",
+        "dimensions": {
+          "width": 40,
+          "height": 420,
+          "depth": 40
+        },
+        "color": "#2C2C2C"
+      },
+      "slim-30": {
+        "type": "box",
+        "dimensions": {
+          "width": 30,
+          "height": 450,
+          "depth": 30
+        },
+        "color": "#1A1A1A"
+      }
+    },
+    "panels": {
+      "seat-400": {
+        "type": "box",
+        "dimensions": {
+          "width": 400,
+          "height": 50,
+          "depth": 400
+        },
+        "color": "#C89F6F"
+      },
+      "table-top-1200x600": {
+        "type": "box",
+        "dimensions": {
+          "width": 1200,
+          "height": 30,
+          "depth": 600
+        },
+        "color": "#D4A574"
+      },
+      "shelf-800": {
+        "type": "box",
+        "dimensions": {
+          "width": 800,
+          "height": 20,
+          "depth": 300
+        },
+        "color": "#B8956F"
+      }
+    }
+  }
+}

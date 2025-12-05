@@ -1,0 +1,73 @@
+{
+  "product": {
+    "id": "bookshelf",
+    "name": "책장",
+    "description": "3단 오픈 책장"
+  },
+  "parts": [
+    {
+      "id": "side-left",
+      "name": "왼쪽 측판",
+      "type": "box",
+      "dimensions": { "width": 20, "height": 900, "depth": 300 },
+      "position": { "x": 0, "y": 0, "z": 0 },
+      "color": "#8B7355"
+    },
+    {
+      "id": "side-right",
+      "name": "오른쪽 측판",
+      "type": "box",
+      "dimensions": { "width": 20, "height": 900, "depth": 300 },
+      "position": { "x": 780, "y": 0, "z": 0 },
+      "color": "#8B7355"
+    },
+    {
+      "id": "shelf-bottom",
+      "name": "하단 선반",
+      "componentRef": "panels.shelf-800",
+      "position": { "x": 0, "y": 0, "z": 0 }
+    },
+    {
+      "id": "shelf-middle",
+      "name": "중간 선반",
+      "componentRef": "panels.shelf-800",
+      "position": { "x": 0, "y": 450, "z": 0 }
+    },
+    {
+      "id": "shelf-top",
+      "name": "상단 선반",
+      "componentRef": "panels.shelf-800",
+      "position": { "x": 0, "y": 900, "z": 0 }
+    }
+  ],
+  "assembly": [
+    {
+      "stepNumber": 1,
+      "partIds": ["side-left", "side-right"],
+      "direction": { "x": 0, "y": 0, "z": 1 },
+      "distance": 200,
+      "description": "양쪽 측판을 세웁니다"
+    },
+    {
+      "stepNumber": 2,
+      "partIds": ["shelf-bottom"],
+      "direction": { "x": -1, "y": 0, "z": 0 },
+      "distance": 200,
+      "description": "하단 선반을 결합합니다"
+    },
+    {
+      "stepNumber": 3,
+      "partIds": ["shelf-middle"],
+      "direction": { "x": -1, "y": 0, "z": 0 },
+      "distance": 200,
+      "description": "중간 선반을 결합합니다"
+    },
+    {
+      "stepNumber": 4,
+      "partIds": ["shelf-top"],
+      "direction": { "x": 0, "y": -1, "z": 0 },
+      "distance": 200,
+      "description": "상단 선반을 올려 고정합니다"
+    }
+  ]
+}
